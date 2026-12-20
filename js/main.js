@@ -16,3 +16,15 @@ themeToggle.addEventListener('click', () => {
   const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   applyTheme(next);
 });
+const hamburger = document.querySelector('#hamburger');
+const navMenu = document.querySelector('.nav-menu');
+const navLinks = document.querySelectorAll('.nav-link');
+
+hamburger.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+});
+
+// 메뉴 누르면 닫기
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => navMenu.classList.remove('active'));
+});
