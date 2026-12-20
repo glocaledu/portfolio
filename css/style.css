@@ -47,6 +47,21 @@ ul { list-style: none; }
 }
 section { min-height: 100vh; padding: 6rem 1.5rem 2rem; }
 
+.header.scrolled {
+  background: var(--primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+#scroll-top {
+  position: fixed; right: 1.5rem; bottom: 1.5rem;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  border: none; background: var(--primary); color: #fff;
+  font-size: 1.2rem; cursor: pointer;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s, transform 0.3s;
+}
+#scroll-top.show { opacity: 1; visibility: visible; }
+#scroll-top:hover { transform: translateY(-4px); }
+
 /* 태블릿 이상: 메뉴 보이고 햄버거 숨김 */
 @media (min-width: 768px) {
   .nav-menu {

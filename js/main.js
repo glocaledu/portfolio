@@ -28,3 +28,18 @@ hamburger.addEventListener('click', () => {
 navLinks.forEach((link) => {
   link.addEventListener('click', () => navMenu.classList.remove('active'));
 });
+const header = document.querySelector('.header');
+const scrollTopBtn = document.querySelector('#scroll-top');
+
+const NAV_THRESHOLD = 60;   // README에 적을 기준값
+const TOP_THRESHOLD = 300;
+
+window.addEventListener('scroll', () => {
+  const { scrollY } = window;   // 구조분해 할당
+  header.classList.toggle('scrolled', scrollY > NAV_THRESHOLD);
+  scrollTopBtn.classList.toggle('show', scrollY > TOP_THRESHOLD);
+});
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
