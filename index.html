@@ -23,17 +23,67 @@
 </header>
 
 <main>
-  <section id="hero">
-    <h1>안녕하세요, 저는 박종우입니다</h1>
-  </section>
-  <section id="about">
-    <h2>About Me</h2>
-  </section>
-  <section id="skills">
-    <h2>Skills</h2>
-  </section>
+  <section id="hero" class="hero">
+  <p class="hero-greeting">Hello!</p>
+    <h1>AI로 교육의 문제를 푸는 <span class="highlight">박종우</span>입니다</h1>
+    <p class="hero-desc">유학 교육 현장의 경험과 생성형 AI를 연결해 실제로 쓰이는 서비스를 만듭니다.</p>
+  <div class="hero-buttons">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-outline">Contact</a>
+  </div>
+</section>
+
+<section id="about" class="fade-in">
+  <h2>About Me</h2>
+  <div class="about-content">
+    <img class="profile" src="./images/profile.jpg" alt="박종우 프로필 사진">
+    <div class="about-text">
+  <p>컴퓨터공학 전공과 정보처리기사 자격을 바탕으로, 생성형 AI 활용 교육과 AI 서비스 구축 경험을 쌓아 왔습니다.
+  AI 기반 유학 추천 플랫폼 <strong>Future Bridge AI</strong> 구축에 참여했고, 지금은 코디세이에서 웹 개발을 처음부터 다시 다지고 있습니다.</p>
+  <p>올바른 AI 활용과 디지털 윤리를 바탕으로, 누구나 학습과 진로 탐색에 AI를 주도적으로 활용할 수 있도록 돕는 것이 목표입니다.</p>
+
+  <h3>Experience</h3>
+  <ul class="timeline">
+    <li><span>현재</span> 글로컬에듀 유학원 대표</li>
+    <li><span>현재</span> 한국유학협회(KOSA) 행정이사</li>
+    <li><span>2025</span> ㈜에코마인 「AI로 문제정의 및 해결법」 특강 강사</li>
+  </ul>
+
+  <h3>Education & Certificates</h3>
+  <ul class="timeline">
+    <li><span>2026</span> 경남 CODYSSEY AI 올인원 과정 (경남대학교, 재학)</li>
+    <li><span>2024</span> AI캠프 11기 (지피터스 GPTERS, 수료)</li>
+    <li><span>2001</span> 정보처리기사 1급 (한국산업인력공단)</li>
+  </ul>
+</div>
+</section>
+
+<section id="skills" class="fade-in">
+  <h2>Skills</h2>
+  <ul class="skills-list">
+    <li class="skill">HTML</li>
+    <li class="skill">CSS</li>
+    <li class="skill">JavaScript</li>
+    <li class="skill">Git / GitHub</li>
+    <li class="skill">생성형 AI 활용</li>
+    <li class="skill">AI 서비스 기획</li>
+    <li class="skill">AI 교육 · 강의</li>
+  </ul>
+</section>  
   <section id="projects">
     <h2>Projects</h2>
+    <article class="featured-project">
+  <p class="badge">대표 프로젝트</p>
+  <h3>Future Bridge AI</h3>
+  <p class="project-sub">AI 기반 호주 대학 유학 추천 플랫폼</p>
+  <ul>
+    <li>호주 43개 대학 대상 맞춤형 유학 추천 서비스 기획·구축 참여</li>
+    <li>사용자 맞춤형 AI 상담 서비스 설계</li>
+    <li>AI로 유학 교육 비즈니스의 디지털 전환 추진</li>
+    <li>🏆 2024 부산 신사업창업사관학교 선정</li>
+  </ul>
+  <a href="https://futurebridge.me" target="_blank" rel="noopener" class="btn btn-primary">사이트 보기</a>
+</article>
   </section>
   <section id="contact">
     <h2>Contact</h2>

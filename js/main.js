@@ -43,3 +43,16 @@ window.addEventListener('scroll', () => {
 scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+const OBSERVER_THRESHOLD = 0.2; // README에 적을 기준값
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting) {
+      target.classList.add('visible');
+      observer.unobserve(target); // 한 번만 실행
+    }
+  });
+}, { threshold: OBSERVER_THRESHOLD });
+
+document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
