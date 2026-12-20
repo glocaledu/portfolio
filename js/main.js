@@ -130,3 +130,45 @@ repoContainer.addEventListener('click', (event) => {
 });
 
 fetchRepos();
+
+// ===== Contact Form =====
+const form = document.querySelector('#contact-form');
+const successMsg = document.querySelector('#form-success');
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 필드별 검사 규칙: 문제가 있으면 에러 문장, 없으면 빈 문자열
+const validators = {
+  name: (value) => (value.trim() ? '' : '이름을 입력해 주세요.'),
+  email: (value) => {
+    if (!value.trim()) return '이메일을 입력해 주세요.';
+    return EMAIL_REGEX.test(value) ? '' : '올바른 이메일 형식이 아닙니다.';
+  },
+  message: (value) => (value.trim() ? '' : '메시지를 입력해 주세요.'),
+};
+
+// 상태 → 화면: 에러 문장 보여주기/숨기기
+const validateField = (field) => {
+  const { name, value } = field;
+  const error = validators[name](value);
+  document.querySelector(`#${name}-error`).textContent = error;
+  field.parentElement.classList.toggle('invalid', Boolean(error));
+  return !error;
+};
+
+// input: 입력할 때마다 실시간 검사
+form.addEventListener('input', (event) => {
+  validateField(event.target);
+  successMsg.textContent = '';
+});
+
+// submit: 제출할 때 전체 검사
+form.addEventListener('submit', (event) => {
+  event.preventDefault(); // 새로고침(기본 동작) 막기
+  const fields = [...form.querySelectorAll('input, textarea')];
+  const isValid = fields.map(validateField).every(Boolean);
+
+  if (isValid) {
+    successMsg.textContent = '메시지가 전송되었습니다. 감사합니다! 🎉';
+    form.reset();
+  }
+});
