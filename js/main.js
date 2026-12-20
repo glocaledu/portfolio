@@ -60,9 +60,25 @@ document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
 // ===== GitHub API =====
 const GITHUB_USER = 'glocaledu';
 const repoContainer = document.querySelector('#repo-container');
+const filterBar = document.querySelector('#filter-bar');
+
+const renderFilters = () => {
+  const { status, repos, filter } = repoState;
+  if (status !== 'success') { filterBar.innerHTML = ''; return; }
+
+  const languages = ['All', ...new Set(repos.map(({ language }) => language ?? '기타'))];
+  filterBar.innerHTML = languages
+    .map((lang) => `<button class="filter-btn ${lang === filter ? 'active' : ''}" data-lang="${lang}">${lang}</button>`)
+    .join('');
+};
+
+filterBar.addEventListener('click', (event) => {
+  const { lang } = event.target.dataset;
+  if (lang) setRepoState({ filter: lang });
+});
 
 // 1) 상태
-const repoState = { status: 'loading', repos: [] };
+const repoState = { status: 'loading', repos: [], filter: 'All' };
 
 // 2) 렌더링: 상태만 보고 화면을 그린다
 const renderRepos = () => {
@@ -87,7 +103,12 @@ const renderRepos = () => {
   }
 
   // success: map으로 데이터 → HTML 카드
-  repoContainer.innerHTML = repos
+   const { filter } = repoState;
+  const visibleRepos = filter === 'All'
+    ? repos
+    : repos.filter(({ language }) => (language ?? '기타') === filter);
+
+  repoContainer.innerHTML = visibleRepos
     .map(({ name, description, language, stargazers_count, html_url }) => `
       <article class="repo-card">
         <h4>${name}</h4>
@@ -105,6 +126,7 @@ const renderRepos = () => {
 const setRepoState = (newState) => {
   Object.assign(repoState, newState);
   renderRepos();
+  renderFilters();
 };
 
 // 4) 비동기 데이터 가져오기

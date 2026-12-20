@@ -152,3 +152,23 @@ h2 { margin-bottom: 2rem; font-size: 2rem; }
   }
   #hamburger { display: none; }
 }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.filter-btn {
+  padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer; font: inherit;
+  border: 1px solid var(--primary); background: transparent; color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--primary); color: #fff; }
+
+/* 데스크톱 */
+@media (min-width: 1024px) {
+  .nav { padding: 1.25rem 4rem; }
+  section {
+    padding: 7rem 4rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero h1 { font-size: 3rem; }
+  .profile { width: 260px; height: 260px; }
+  .about-content { gap: 4rem; align-items: flex-start; }
+}
