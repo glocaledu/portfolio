@@ -9,7 +9,8 @@ const applyTheme = (theme) => {
 };
 
 // 시작할 때: 저장된 값이 있으면 그걸로
-applyTheme(localStorage.getItem('theme') || 'light');
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+applyTheme(localStorage.getItem('theme') || systemTheme);
 
 // 이벤트 → 상태 변경
 themeToggle.addEventListener('click', () => {
