@@ -144,6 +144,10 @@ h2 { margin-bottom: 2rem; font-size: 2rem; }
 .social-links { display: flex; gap: 1.5rem; }
 .social-links a:hover { color: var(--primary); }
 
+#typing { min-height: 1.5em; }
+#typing::after { content: '|'; margin-left: 2px; animation: blink 0.8s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
 /* 태블릿 이상: 메뉴 보이고 햄버거 숨김 */
 @media (min-width: 768px) {
   .nav-menu {

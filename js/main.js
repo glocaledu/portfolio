@@ -194,3 +194,26 @@ form.addEventListener('submit', (event) => {
     form.reset();
   }
 });
+
+// ===== Typing Effect =====
+const typingEl = document.querySelector('#typing');
+const phrases = ['AI로 교육의 문제를 풉니다.', '유학 현장의 경험을 서비스로 만듭니다.', '코디세이에서 웹을 배우는 중입니다.'];
+let phraseIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+const type = () => {
+  const current = phrases[phraseIndex];
+  charIndex += isDeleting ? -1 : 1;
+  typingEl.textContent = current.slice(0, charIndex);
+
+  let delay = isDeleting ? 50 : 100;
+  if (!isDeleting && charIndex === current.length) { isDeleting = true; delay = 1500; }
+  else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+    delay = 400;
+  }
+  setTimeout(type, delay);
+};
+type();
