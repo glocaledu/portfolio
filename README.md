@@ -11,7 +11,7 @@
 
 | 데스크톱 | 모바일 | 다크 모드 |
 |---|---|---|
-| ![데스크톱 화면](./images/screenshot-desktop.png) | ![모바일 화면](./images/screenshot-mobile.png) | ![다크 모드 화면](./images/screenshot-dark.png) |
+| ![데스크톱 화면](./images/screenshot-desktop.jpg) | ![모바일 화면](./images/screenshot-mobile.jpg) | ![다크 모드 화면](./images/screenshot-dark.jpg) |
 
 ---
 
