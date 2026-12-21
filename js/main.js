@@ -1,3 +1,4 @@
+const FORM_ENDPOINT = 'https://formspree.io/f/meakrzje';
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
 
@@ -185,14 +186,33 @@ form.addEventListener('input', (event) => {
 });
 
 // submit: 제출할 때 전체 검사
-form.addEventListener('submit', (event) => {
+// submit: 제출할 때 전체 검사 + Formspree로 전송
+form.addEventListener('submit', async (event) => {
   event.preventDefault(); // 새로고침(기본 동작) 막기
   const fields = [...form.querySelectorAll('input, textarea')];
   const isValid = fields.map(validateField).every(Boolean);
+  if (!isValid) return;
 
-  if (isValid) {
+  const submitBtn = form.querySelector('button');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '보내는 중...';
+
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error('전송 실패');
+
     successMsg.textContent = '메시지가 전송되었습니다. 감사합니다! 🎉';
     form.reset();
+  } catch (error) {
+    console.error(error);
+    successMsg.textContent = '전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = '보내기';
   }
 });
 
